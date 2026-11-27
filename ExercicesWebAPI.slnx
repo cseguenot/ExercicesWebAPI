@@ -1,0 +1,29 @@
+<Solution>
+  <Folder Name="/Éléments de solution/">
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="Backend/BlazorWasm.Backend.csproj" />
+  <Project Path="Frontend/BlazorWasm.Frontend.csproj" />
+  <Project Path="HoteIdentityServer/HoteIdentityServer.csproj" />
+  <Project Path="JobOverview_114/JobOverview_v114.csproj" />
+  <Project Path="JobOverview_128/JobOverview_v128.csproj" />
+  <Project Path="JobOverview_145/JobOverview_v145.csproj" />
+  <Project Path="JobOverview_154/JobOverview_v154.csproj" />
+  <Project Path="JobOverview_158/JobOverview_v158.csproj" />
+  <Project Path="JobOverview_v100/JobOverview_v100.csproj" />
+  <Project Path="JobOverview_v35/JobOverview_v35.csproj" />
+  <Project Path="JobOverview_v37/JobOverview_v37.csproj" />
+  <Project Path="JobOverview_v40/JobOverview_v40.csproj" />
+  <Project Path="JobOverview_v55/JobOverview_v55.csproj" />
+  <Project Path="JobOverview_v58/JobOverview_v58.csproj" />
+  <Project Path="JobOverview_v59/JobOverview_v59.csproj" />
+  <Project Path="JobOverview_v67/JobOverview_v67.csproj" />
+  <Project Path="JobOverview_v75/JobOverview_v75.csproj" />
+  <Project Path="JobOverview_v77/JobOverview_v77.csproj" />
+  <Project Path="JobOverview_v81/JobOverview_v81.csproj" />
+  <Project Path="JobOverview_v82/JobOverview_v82.csproj" />
+  <Project Path="JobOverview_v83/JobOverview_v83.csproj" />
+  <Project Path="JobOverview_v94/JobOverview_v94.csproj" />
+  <Project Path="TestJobOverview/TestJobOverview.csproj" />
+  <Project Path="TestJobOverviewWithServiceResult/TestJobOverviewWithServiceResult.csproj" />
+</Solution>

@@ -11,11 +11,11 @@
         </dl>
 
 		<div style="display:grid; grid-template-columns:800px; grid-gap:1rem;">
-			<h5>Jeton d'accès encodé</h5>
-			<textarea rows="4">@jetonEncodé</textarea>
+			<h5>Jeton d'accÃ¨s encodÃ©</h5>
+			<textarea rows="4">@jetonEncodÃ©</textarea>
 
-			<h5>Jeton d'accès décodé</h5>
-			<textarea rows="22">@jetonDécodé</textarea>
+			<h5>Jeton d'accÃ¨s dÃ©codÃ©</h5>
+			<textarea rows="22">@jetonDÃ©codÃ©</textarea>
 		</div>
     </Authorized>
     <NotAuthorized>
@@ -24,8 +24,8 @@
 </AuthorizeView>
 
 @code {
-	private string? jetonEncodé;
-	private string? jetonDécodé;
+	private string? jetonEncodÃ©;
+	private string? jetonDÃ©codÃ©;
 
 	[CascadingParameter]
 	private Task<AuthenticationState> authenticationStateTask { get; set; }
@@ -35,8 +35,8 @@
 		var user = (await authenticationStateTask).User;
 		if (user.Identity?.IsAuthenticated ?? false)
 		{
-			jetonEncodé = await Http.GetStringAsync("Infos/EncodedToken");
-			jetonDécodé = await Http.GetStringAsync("Infos/DecodedToken");
+			jetonEncodÃ© = await Http.GetStringAsync("Infos/EncodedToken");
+			jetonDÃ©codÃ© = await Http.GetStringAsync("Infos/DecodedToken");
 		}
 	}
 }

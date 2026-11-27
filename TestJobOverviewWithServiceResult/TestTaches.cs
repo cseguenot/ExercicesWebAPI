@@ -12,7 +12,7 @@ namespace TestJobOverview
 		[TestInitialize]
 		public void InitialiserTest()
 		{
-			// Initialise un DbContext et le service mÈtier
+			// Initialise un DbContext et le service m√©tier
 			_service = new ServiceTaches(new ContexteJobOverview(TestInit.ContextOptions));
 
 			// Initialise une nouvelle commande
@@ -26,7 +26,7 @@ namespace TestJobOverview
 				CodeLogiciel = "ANATOMIA",
 				CodeModule = "TOPO",
 				NumVersion = 5f,
-				Description = "Tache ajoutÈe"
+				Description = "Tache ajout√©e"
 			};
 		}
 
@@ -43,7 +43,7 @@ namespace TestJobOverview
 			Assert.AreEqual(nbTravaux, res.Data.Travaux.Count);
 		}
 
-		[DataTestMethod]
+		[TestMethod]
 		[DataRow("RFORTIER", "GENOMICA", 1f, 6)]
 		[DataRow("RFORTIER", null, null, 12)]
 		[DataRow(null, "GENOMICA", 1f, 19)]
@@ -65,7 +65,7 @@ namespace TestJobOverview
 		}
 
 		[TestMethod()]
-		public async Task AjouterTacheCodeActivitÈIncorrecte()
+		public async Task AjouterTacheCodeActivit√©Incorrecte()
 		{
 			_nouvelleTache.CodeActivite = "AAA";
 			var res = await _service.ModifierAjouterTache(_nouvelleTache);
@@ -86,8 +86,8 @@ namespace TestJobOverview
 		[TestMethod]
 		public async Task ModifierTache()
 		{
-			// Initialise une t‚che dÈj‡ existante dans la base
-			// en modifiant certaines de ses propriÈtÈs
+			// Initialise une t√¢che d√©j√† existante dans la base
+			// en modifiant certaines de ses propri√©t√©s
 			Tache tache = new Tache()
 			{
 				Id = 2,
@@ -99,21 +99,21 @@ namespace TestJobOverview
 				CodeLogiciel = "GENOMICA",
 				CodeModule = "MARQUAGE",
 				NumVersion = 1,
-				Description = "Tache modifiÈe" // vide
+				Description = "Tache modifi√©e" // vide
 			};
 
 			// Enregistre les modifications en base
 			await _service.ModifierAjouterTache(tache);
 
-			// RÈcupËre la t‚che modifiÈe et enlËve ses travaux pour pouvoir
-			// la comparer ‡ la t‚che initiale
+			// R√©cup√®re la t√¢che modifi√©e et enl√®ve ses travaux pour pouvoir
+			// la comparer √† la t√¢che initiale
 			var res = await _service.ObtenirTache(tache.Id);
 
 			Assert.IsNotNull(res.Data);
 			Tache tacheLue = res.Data;
 			tacheLue.Travaux = null!;
 
-			// Pour comparer les 2 objets, on les sÈrialise en JSON
+			// Pour comparer les 2 objets, on les s√©rialise en JSON
 			string json1 = JsonSerializer.Serialize(tache, TestInit.JsonOptions);
 			string json2 = JsonSerializer.Serialize(tacheLue, TestInit.JsonOptions);
 
@@ -165,14 +165,14 @@ namespace TestJobOverview
 			await _service.AjouterTravail(idTache, travail);
 			var res = await _service.ObtenirTache(idTache);
 
-			// VÈrifie que le travail a ÈtÈ ajoutÈ
+			// V√©rifie que le travail a √©t√© ajout√©
 			Assert.AreEqual(ResultKinds.Ok, res.ResultKind);
 			Assert.IsFalse(res.Errors.Any());
 			Assert.IsNotNull(res.Data);
 			Assert.AreEqual(12, res.Data.Travaux.Count, "Nombre travaux");
 
-			// VÈrifie que la durÈe restante sur la t‚che a ÈtÈ diminuÈe
-			Assert.AreEqual(12, res.Data.DureeRestante, "DurÈe restante");
+			// V√©rifie que la dur√©e restante sur la t√¢che a √©t√© diminu√©e
+			Assert.AreEqual(12, res.Data.DureeRestante, "Dur√©e restante");
 		}
 
 		[TestMethod]
@@ -190,33 +190,33 @@ namespace TestJobOverview
 		[TestMethod]
 		public async Task SupprimerTravail()
 		{
-			// CaractÈristiques de la t‚che contenant le travail
+			// Caract√©ristiques de la t√¢che contenant le travail
 			int idTache = 23;
-			decimal durÈeRest = 19m;
+			decimal dur√©eRest = 19m;
 			int nbTravaux = 12;
 
-			// Travail existant en base, ‡ supprimer
+			// Travail existant en base, √† supprimer
 			Travail travail = new Travail()
 			{
 				DateTravail = new DateTime(2023, 1, 20),
 				Heures = 2m
 			};
 
-			// Supprime le travail et rÈcupËre la t‚che correspondante
+			// Supprime le travail et r√©cup√®re la t√¢che correspondante
 			await _service.SupprimerTravail(idTache, travail.DateTravail);
 			var res = await _service.ObtenirTache(idTache);
 
 			Assert.AreEqual(ResultKinds.Ok, res.ResultKind);
 			Assert.IsNotNull(res.Data);
 
-			// VÈrifie que le travail a ÈtÈ supprimÈ sur la t‚che
+			// V√©rifie que le travail a √©t√© supprim√© sur la t√¢che
 			Assert.AreEqual(nbTravaux - 1, res.Data.Travaux.Count);
 
-			// VÈrifie que la durÈe restante sur la t‚che a ÈtÈ augmentÈe
-			Assert.AreEqual(durÈeRest + travail.Heures, res.Data.DureeRestante);
+			// V√©rifie que la dur√©e restante sur la t√¢che a √©t√© augment√©e
+			Assert.AreEqual(dur√©eRest + travail.Heures, res.Data.DureeRestante);
 		}
 
-		[DataTestMethod]
+		[TestMethod]
 		[DataRow("MWEBER", "GENOMICA", 2f, 6)]
 		[DataRow("AZERTY", null, null, 0)]
 		public async Task SupprimerTaches(string? personne, string? logiciel, float? version, int nbTaches)

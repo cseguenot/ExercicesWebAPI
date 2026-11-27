@@ -12,7 +12,7 @@ namespace TestJobOverview
 		[TestInitialize]
 		public void InitialiserTest()
 		{
-			// Initialise un DbContext et le service mÈtier
+			// Initialise un DbContext et le service m√©tier
 			_service = new ServiceTaches(new ContexteJobOverview(TestInit.ContextOptions));
 
 			// Initialise une nouvelle commande
@@ -26,7 +26,7 @@ namespace TestJobOverview
 				CodeLogiciel = "ANATOMIA",
 				CodeModule = "TOPO",
 				NumVersion = 5f,
-				Description = "Tache ajoutÈe"
+				Description = "Tache ajout√©e"
 			};
 		}
 
@@ -42,7 +42,7 @@ namespace TestJobOverview
 			Assert.AreEqual(nbTravaux, tache.Travaux.Count);
 		}
 
-		[DataTestMethod]
+		[TestMethod]
 		[DataRow("RFORTIER", "GENOMICA", 1f, 6)]
 		[DataRow("RFORTIER", null, null, 12)]
 		[DataRow(null, "GENOMICA", 1f, 19)]
@@ -54,19 +54,17 @@ namespace TestJobOverview
 		}
 
 		[TestMethod()]
-		[ExpectedException(typeof(ValidationRulesException))]
 		public async Task AjouterTacheCodePersonneInconnue()
 		{
 			_nouvelleTache.Personne = "AZERTY";
-			await _service.ModifierAjouterTache(_nouvelleTache);
+			await Assert.ThrowsExactlyAsync<ValidationRulesException>(() => _service.ModifierAjouterTache(_nouvelleTache));
 		}
 
 		[TestMethod()]
-		[ExpectedException(typeof(ValidationRulesException))]
-		public async Task AjouterTacheCodeActivitÈIncorrecte()
+		public async Task AjouterTacheCodeActivit√©Incorrecte()
 		{
 			_nouvelleTache.CodeActivite = "AAA";
-			await _service.ModifierAjouterTache(_nouvelleTache);
+			await Assert.ThrowsExactlyAsync<ValidationRulesException>(() => _service.ModifierAjouterTache(_nouvelleTache));
 		}
 
 		[TestMethod()]
@@ -80,8 +78,8 @@ namespace TestJobOverview
 		[TestMethod]
 		public async Task ModifierTache()
 		{
-			// Initialise une t‚che dÈj‡ existante dans la base
-			// en modifiant certaines de ses propriÈtÈs
+			// Initialise une t√¢che d√©j√† existante dans la base
+			// en modifiant certaines de ses propri√©t√©s
 			Tache tache = new Tache()
 			{
 				Id = 2,
@@ -93,18 +91,18 @@ namespace TestJobOverview
 				CodeLogiciel = "GENOMICA",
 				CodeModule = "MARQUAGE",
 				NumVersion = 1,
-				Description = "Tache modifiÈe" // vide
+				Description = "Tache modifi√©e" // vide
 			};
 
 			// Enregistre les modifications en base
 			await _service.ModifierAjouterTache(tache);
 
-			// RÈcupËre la t‚che modifiÈe et enlËve ses travaux pour pouvoir
-			// la comparer ‡ la t‚che initiale
+			// R√©cup√®re la t√¢che modifi√©e et enl√®ve ses travaux pour pouvoir
+			// la comparer √† la t√¢che initiale
 			Tache? tacheLue = await _service.ObtenirTache(tache.Id);
 			if (tacheLue != null) tacheLue.Travaux = null!;
 
-			// Pour comparer les 2 objets, on les sÈrialise en JSON
+			// Pour comparer les 2 objets, on les s√©rialise en JSON
 			string json1 = JsonSerializer.Serialize(tache, TestInit.JsonOptions);
 			string json2 = JsonSerializer.Serialize(tacheLue, TestInit.JsonOptions);
 
@@ -112,7 +110,6 @@ namespace TestJobOverview
 		}
 
 		[TestMethod()]
-		[ExpectedException(typeof(ValidationRulesException))]
 		public async Task AjouterTravailDateAvecHeures()
 		{
 			int idTache = 2;
@@ -122,11 +119,10 @@ namespace TestJobOverview
 				Heures = 5
 			};
 
-			await _service.AjouterTravail(idTache, travail);
+			await Assert.ThrowsExactlyAsync<ValidationRulesException>(() => _service.AjouterTravail(idTache, travail));
 		}
 
 		[TestMethod()]
-		[ExpectedException(typeof(ValidationRulesException))]
 		public async Task AjouterTravailHeuresIncorrectes()
 		{
 			int idTache = 2;
@@ -136,7 +132,7 @@ namespace TestJobOverview
 				Heures = 8.5m
 			};
 
-			await _service.AjouterTravail(idTache, travail);
+			await Assert.ThrowsExactlyAsync<ValidationRulesException>(() => _service.AjouterTravail(idTache, travail));
 		}
 
 		[TestMethod()]
@@ -152,50 +148,49 @@ namespace TestJobOverview
 			await _service.AjouterTravail(idTache, travail);
 			Tache? tache = await _service.ObtenirTache(idTache);
 
-			// VÈrifie que le travail a ÈtÈ ajoutÈ
+			// V√©rifie que le travail a √©t√© ajout√©
 			Assert.AreEqual(12, tache?.Travaux.Count, "Nombre travaux");
 
-			// VÈrifie que la durÈe restante sur la t‚che a ÈtÈ diminuÈe
-			Assert.AreEqual(12, tache?.DureeRestante, "DurÈe restante");
+			// V√©rifie que la dur√©e restante sur la t√¢che a √©t√© diminu√©e
+			Assert.AreEqual(12, tache?.DureeRestante, "Dur√©e restante");
 		}
 
 		[TestMethod]
-		[ExpectedException(typeof(ValidationRulesException))]
 		public async Task SupprimerTravailInexistant()
 		{
 			int idTache = 23;
 			DateTime dateTravail = new DateTime(2023, 1, 19);
 
-			await _service.SupprimerTravail(idTache, dateTravail);
+			await Assert.ThrowsExactlyAsync<ValidationRulesException>(() => _service.SupprimerTravail(idTache, dateTravail));			
 		}
 
 		[TestMethod]
 		public async Task SupprimerTravail()
 		{
-			// CaractÈristiques de la t‚che contenant le travail
+			// Caract√©ristiques de la t√¢che contenant le travail
 			int idTache = 23;
-			decimal durÈeRest = 19m;
+			decimal dur√©eRest = 19m;
 			int nbTravaux = 12;
 
-			// Travail existant en base, ‡ supprimer
+			// Travail existant en base, √† supprimer
 			Travail travail = new Travail()
 			{
 				DateTravail = new DateTime(2023, 1, 20),
 				Heures = 2m
 			};
 
-			// Supprime le travail et rÈcupËre la t‚che correspondante
+			// Supprime le travail et r√©cup√®re la t√¢che correspondante
 			await _service.SupprimerTravail(idTache, travail.DateTravail);
 			Tache? tache = await _service.ObtenirTache(idTache);
 
-			// VÈrifie que le travail a ÈtÈ supprimÈ sur la t‚che
+			// V√©rifie que le travail a √©t√© supprim√© sur la t√¢che
 			Assert.AreEqual(nbTravaux - 1, tache?.Travaux.Count);
 
-			// VÈrifie que la durÈe restante sur la t‚che a ÈtÈ augmentÈe
-			Assert.AreEqual(durÈeRest + travail.Heures, tache?.DureeRestante);
+			// V√©rifie que la dur√©e restante sur la t√¢che a √©t√© augment√©e
+			Assert.AreEqual(dur√©eRest + travail.Heures, tache?.DureeRestante);
 		}
 
-		[DataTestMethod]
+		[TestMethod]
 		[DataRow("MWEBER", "GENOMICA", 2f, 6)]
 		[DataRow("AZERTY", null, null, 0)]
 		public async Task SupprimerTaches(string? personne, string? logiciel, float? version, int nbTaches)

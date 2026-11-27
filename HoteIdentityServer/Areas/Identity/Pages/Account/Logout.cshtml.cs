@@ -46,7 +46,7 @@ namespace HoteIdentityServer.Areas.Identity.Pages.Account
          if (!string.IsNullOrEmpty(logoutId))
          {
             // Récupère l'url vers laquelle rediriger après déconnexion
-            var req = await _interaction.GetLogoutContextAsync(logoutId);
+            var req = await _interaction.GetLogoutContextAsync(logoutId, HttpContext.RequestAborted);
             returnUrl = req.PostLogoutRedirectUri;
 
             // Redirige vers cette url si elle existe

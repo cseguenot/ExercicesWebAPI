@@ -17,11 +17,11 @@ namespace JobOverview_v145
 			var builder = WebApplication.CreateBuilder(args);
 
 			// Add services to the container.
-			// Récupère la chaîne de connexion à la base dans les paramètres
+			// RÃ©cupÃ¨re la chaÃ®ne de connexion Ã  la base dans les paramÃ¨tres
 			string? connect = builder.Configuration.GetConnectionString("JobOverviewConnect");
 
-			// Enregistre la classe de contexte de données comme service
-			// en lui indiquant la connexion à utiliser
+			// Enregistre la classe de contexte de donnÃ©es comme service
+			// en lui indiquant la connexion Ã  utiliser
 			builder.Services.AddDbContext<ContexteJobOverview>(
 				opt => opt.UseSqlServer(connect).EnableSensitiveDataLogging());
 
@@ -36,27 +36,27 @@ namespace JobOverview_v145
 			builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 				.AddJwtBearer(options =>
 				{
-					// url d'accès au serveur d'identité 
+					// url d'accÃ¨s au serveur d'identitÃ© 
 					options.Authority = builder.Configuration["IdentityServerUrl"];
 					options.TokenValidationParameters.ValidateAudience = false;
 
-					// Tolérance sur la durée de validité du jeton
+					// TolÃ©rance sur la durÃ©e de validitÃ© du jeton
 					options.TokenValidationParameters.ClockSkew = TimeSpan.Zero;
 				});
 
 			// Ajoute le service d'autorisation
 			builder.Services.AddAuthorization(options =>
 			{
-				// Spécifie que tout utilisateur de l'API doit être authentifié
+				// SpÃ©cifie que tout utilisateur de l'API doit Ãªtre authentifiÃ©
 				options.FallbackPolicy = new AuthorizationPolicyBuilder()
 					.RequireAuthenticatedUser()
 					.Build();
 
-				// Seuls les managers peuvent gérer les tâches
-				options.AddPolicy("GérerTaches", p => p.RequireClaim("manager"));
+				// Seuls les managers peuvent gÃ©rer les tÃ¢ches
+				options.AddPolicy("GÃ©rerTaches", p => p.RequireClaim("manager"));
 
-				// Seuls les chefs de service peuvent gérer les équipes et personnes
-				options.AddPolicy("GérerEquipes", p => p.RequireClaim("métier", "CDS"));
+				// Seuls les chefs de service peuvent gÃ©rer les Ã©quipes et personnes
+				options.AddPolicy("GÃ©rerEquipes", p => p.RequireClaim("mÃ©tier", "CDS"));
 			});
 
 			// Enregistre le service de versionnage
@@ -69,14 +69,14 @@ namespace JobOverview_v145
 			.AddMvc()
 			.AddApiExplorer(options =>
 			{
-				options.GroupNameFormat = "'v'VVVV"; // format du numéro de version
+				options.GroupNameFormat = "'v'VVVV"; // format du numÃ©ro de version
 				options.SubstituteApiVersionInUrl = true;
 			});
 
-			// Définit les numéros de version
+			// DÃ©finit les numÃ©ros de version
 			var versions = new[] { new ApiVersion(1.0), new ApiVersion(2.0) };
 
-			// Crée les docs de définitions d'API
+			// CrÃ©e les docs de dÃ©finitions d'API
 			foreach (ApiVersion vers in versions)
 			{
 				builder.Services.AddOpenApiDocument(options =>
@@ -85,7 +85,7 @@ namespace JobOverview_v145
 					options.DocumentName = version;
 					options.ApiGroupNames = new[] { version };
 					options.Title = "API JobOverview";
-					options.Description = "<strong>API JobOverview pour formation ASP.Net Core.<br/>Code dispo sur <a href='https://github.com/developpeur-pro/ExercicesWebAPI'>ce référentiel GitHub</a></strong>";
+					options.Description = "<strong>API JobOverview pour formation ASP.Net Core.<br/>Code dispo sur <a href='https://github.com/developpeur-pro/ExercicesWebAPI'>ce rÃ©fÃ©rentiel GitHub</a></strong>";
 					options.Version = version;
 				});
 			}
@@ -95,7 +95,7 @@ namespace JobOverview_v145
 			// Configure the HTTP request pipeline.
 			if (app.Environment.IsDevelopment())
 			{
-				// Middleware serveur de définition d'API
+				// Middleware serveur de dÃ©finition d'API
 				app.UseOpenApi();
 
 				// Interface web pour la doc

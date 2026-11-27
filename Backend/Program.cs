@@ -1,4 +1,5 @@
 using Duende.Bff;
+using Duende.Bff.AccessTokenManagement;
 using Duende.Bff.Yarp;
 using Microsoft.IdentityModel.Tokens;
 
@@ -13,7 +14,7 @@ builder.Services.AddBff().AddRemoteApis();
 
 builder.Services.AddAuthentication(options =>
     {
-       // Schémas d'authentification par défaut
+       // SchÃ©mas d'authentification par dÃ©faut
        options.DefaultScheme = "cookie";
        options.DefaultChallengeScheme = "oidc";
        options.DefaultSignOutScheme = "oidc";
@@ -27,7 +28,7 @@ builder.Services.AddAuthentication(options =>
     // Authentification OIDC
     .AddOpenIdConnect("oidc", options =>
     {
-       // Url d'accès au fournisseur d'identité OIDC 
+       // Url d'accÃ¨s au fournisseur d'identitÃ© OIDC 
        options.Authority = builder.Configuration["IdentityServerUrl"];
 
        // Id et code secret de l'appli cliente
@@ -44,15 +45,15 @@ builder.Services.AddAuthentication(options =>
        options.Scope.Add("entreprise");
        options.Scope.Add("offline_access"); // pour utiliser le jeton d'actualisation
 
-       // Active la récupération des revendications sur le point de terminaison
-       // des infos utilisateur après obtention d'un jeton d'identité
+       // Active la rÃ©cupÃ©ration des revendications sur le point de terminaison
+       // des infos utilisateur aprÃ¨s obtention d'un jeton d'identitÃ©
        options.MapInboundClaims = false;
        options.GetClaimsFromUserInfoEndpoint = true;
 
-       // Enregistre les jetons d'accès et d'actualisation dans le cookie d'authentification
+       // Enregistre les jetons d'accÃ¨s et d'actualisation dans le cookie d'authentification
        options.SaveTokens = true;
 
-       // Paramètres nécessaires à OIDC pour valider les jetons
+       // ParamÃ¨tres nÃ©cessaires Ã  OIDC pour valider les jetons
        options.TokenValidationParameters = new TokenValidationParameters
        {
           NameClaimType = "name",
@@ -66,11 +67,7 @@ builder.Services.AddUserAccessTokenManagement();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-   app.UseWebAssemblyDebugging();
-}
-else
+if (!app.Environment.IsDevelopment())
 {
    app.UseExceptionHandler("/Error");
    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
@@ -89,22 +86,22 @@ app.UseAuthentication();
 app.UseBff();
 app.UseAuthorization();
 
-// Ajoute les points de terminaison pour la connexion / déconnexion
+// Ajoute les points de terminaison pour la connexion / dÃ©connexion
 app.MapBffManagementEndpoints();
 
 
 app.MapRazorPages();
 
-// Ajoute les points de terminaison correspondants aux contrôleurs de l'API locale (du backend)
-// avec la politique d'autorisation par défaut
+// Ajoute les points de terminaison correspondants aux contrÃ´leurs de l'API locale (du backend)
+// avec la politique d'autorisation par dÃ©faut
 // et indique qu'il s'agit de points de terminaison locaux du backend
 app.MapControllers()
     .RequireAuthorization()
     .AsBffApiEndpoint();
 
 // Mappe les points de terminaison de l'API externe sur l'API locale
-app.MapRemoteBffApiEndpoint("/Taches", builder.Configuration["ApiUrl"] + "Taches")
-       .RequireAccessToken(TokenType.User);
+app.MapRemoteBffApiEndpoint("/Regions", new Uri(builder.Configuration["ApiUrl"] + "Regions"))
+       .WithAccessToken(RequiredTokenType.User);
 
 app.MapFallbackToFile("index.html");
 
